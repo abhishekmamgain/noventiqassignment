@@ -6,21 +6,14 @@ This project contains automated tests for the Practice Test Automation Login pag
 
 The automated tests cover login functionality for the URL: https://practicetestautomation.com/practice-test-login/
 
-### Test Scenarios (10 Total - 5 Positive, 5 Negative)
+### Test Scenario
 
-**Positive Test Cases:**
-1. **Successful login with valid credentials** - Basic login validation
-2. **Successful login - verify page elements** - Check for logout button and success message
-3. **Successful login - verify URL** - Validate URL contains success indicator
-4. **Successful login - verify page title** - Check page title for logged in state
-5. **Successful login - complete flow** - End-to-end login and logout flow
-
-**Negative Test Cases:**
-1. **Failed login with invalid password** - Wrong password validation
-2. **Failed login with invalid username** - Wrong username validation
-3. **Failed login with invalid credentials** - Both username and password incorrect
-4. **Failed login with empty username** - Empty username validation
-5. **Failed login with empty password** - Empty password validation
+**Single Test Case:**
+- **Successful login with valid credentials** - Complete login flow validation
+  - Navigate to the practice test automation login page
+  - Enter valid username and password
+  - Click the submit button
+  - Validate that "Logged In Successfully" message appears
 
 ## Prerequisites
 
@@ -47,22 +40,7 @@ The automated tests cover login functionality for the URL: https://practicetesta
 
 ## Running the Tests
 
-### Run All Login Tests
-```bash
-npm run test:login
-```
-
-### Run Only Positive Login Tests
-```bash
-npm run test:login-positive
-```
-
-### Run Only Negative Login Tests
-```bash
-npm run test:login-negative
-```
-
-### Run All Tests
+### Run the Login Test
 ```bash
 npm test
 ```
@@ -75,6 +53,18 @@ npm run debug
 ### Run Failed Tests Only
 ```bash
 npm run test:failed
+```
+
+### Run with Specific Tags
+```bash
+# Run only positive login tests
+npm run test:login-positive
+
+# Run only negative login tests  
+npm run test:login-negative
+
+# Run all login tests (positive and negative)
+npm run test:login
 ```
 
 ## Test Reports
@@ -133,13 +123,10 @@ src/
 - Flexible selectors to handle different UI patterns
 
 ### Login Test Features
-- **Comprehensive Test Coverage**: 10 test cases covering positive and negative scenarios
+- **Focused Test Coverage**: Single test case covering the essential login flow
 - **Valid Credentials Testing**: Tests successful login with correct username/password
-- **Invalid Credentials Testing**: Tests various failure scenarios (wrong username, wrong password, empty fields)
-- **URL Validation**: Verifies correct URL redirection after login
-- **Message Validation**: Checks for success and error messages
-- **Page Element Verification**: Validates presence of logout button and success indicators
-- **Complete Flow Testing**: End-to-end login and logout functionality
+- **Message Validation**: Checks for "Logged In Successfully" message
+- **Complete Flow Testing**: End-to-end login functionality validation
 
 ### Screenshot Capture
 - Automatically captures screenshots for each test scenario
@@ -181,8 +168,8 @@ npm run debug
 ✅ **Playwright with TypeScript**: Complete automation framework  
 ✅ **Scalable and Maintainable**: Uses Page Object Model pattern  
 ✅ **Proper Assertions**: Comprehensive validation with expect statements  
-✅ **10 Functional Test Cases**: 5 positive + 5 negative scenarios  
-✅ **At Least 4 Automated Scripts**: All 10 test cases are fully automated  
+✅ **Functional Test Case**: Complete login flow validation  
+✅ **Automated Script**: Fully automated test execution  
 ✅ **Clear README**: Complete setup and execution instructions  
 ✅ **Test Reports**: HTML reports, screenshots, videos, and logs  
 
